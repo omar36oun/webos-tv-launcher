@@ -1,0 +1,12 @@
+# secrets and per-installation data
+tools/secrets/
+.env
+*.key
+
+# generated from your TV
+data/
+dist/
+launcher/icons/*.png
+node_modules/
+*.ipk
+*.log

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>TV Launcher</title>
+<meta name="viewport" content="width=1920, height=1080">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg"><div id="bgPhoto"></div><video id="bgVideo" muted loop playsinline preload="none" hidden></video><div id="shade"></div></div>
+
+<header id="top">
+  <div id="clock"><span id="time">--:--</span><span id="date"></span></div>
+  <div id="topRight">
+    <div id="weather" hidden></div>
+    <div id="tools">
+      <button data-top="search" id="tSearch" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/></svg></button>
+      <button data-top="home" id="tHome" aria-label="LG Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10M10 20v-6h4v6"/></svg></button>
+      <button data-top="tools" id="tTools" aria-label="Tools"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="moveHint" hidden></div>
+  <input id="search" type="text" dir="auto" autocomplete="off" spellcheck="false" hidden>
+  <div id="gridWrap"><div id="row" role="list"></div></div>
+</main>
+
+<section id="clean" hidden>
+  <div class="panel">
+    <h2 id="cTitle"></h2>
+    <div id="cStats"></div>
+    <div id="cLog"></div>
+    <div class="panelBtns">
+      <button data-clean="release"></button>
+      <button data-clean="cache"></button>
+      <button data-clean="guide"></button>
+      <button data-clean="close"></button>
+    </div>
+  </div>
+</section>
+
+<section id="net" hidden>
+  <div class="panel">
+    <h2 id="nTitle"></h2>
+    <div id="nStats"></div>
+    <div class="panelBtns">
+      <button data-net="quick"></button>
+      <button data-net="speed"></button>
+      <button data-net="close"></button>
+    </div>
+    <div id="nNote"></div>
+  </div>
+</section>
+<div id="menu" hidden><div class="mpanel"><h3 id="mTitle"></h3><ul id="mList"></ul></div></div>
+<div id="ss" hidden aria-hidden="true">
+  <div id="ssA" class="ssScr"><svg id="ssClock" viewBox="-100 -100 200 200" fill="none" stroke="#fff"><circle r="96" stroke-width="1.2"/><g stroke-width="1.4" stroke-linecap="round"><path d="M0-90v-5M0 90v5M-90 0h-5M90 0h5" stroke-width="2.4"/><path d="M45-78l2.5-4.3M78-45l4.3-2.5M78 45l4.3 2.5M45 78l2.5 4.3M-45 78l-2.5 4.3M-78 45l-4.3 2.5M-78-45l-4.3-2.5M-45-78l-2.5-4.3" opacity=".6"/></g><line id="ssH" x1="0" y1="7" x2="0" y2="-52" stroke-width="3.6" stroke-linecap="round"/><line id="ssM" x1="0" y1="9" x2="0" y2="-80" stroke-width="2.2" stroke-linecap="round"/><circle r="3.6" fill="#fff" stroke="none"/></svg><div id="ssDate"></div></div>
+</div>
+<div id="toast" hidden></div>
+<script src="local.js"></script>
+<script src="bg/meta.js"></script>
+<script src="i18n.js"></script>
+<script src="icons/apps.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

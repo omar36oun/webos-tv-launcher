@@ -1,0 +1,24 @@
+{
+    "id":  "com.cleanlg.ultimate",
+    "version": "0.9.13",
+    "vendor":  "CleanLG",
+    "type":  "web",
+    "main":  "index.html",
+    "title":  "TV Launcher",
+    "icon":  "icon.png",
+    "largeIcon":  "largeIcon.png",
+    "bgColor":  "#000000",
+    "iconColor":  "#1a1410",
+    "resolution":  "1920x1080",
+    "disableBackHistoryAPI":  true,
+    "transparent":  false,
+    "noSplashOnLaunch":  true,
+    "spinnerOnLaunch":  false,
+    "requiredACG":  [
+                        "application.launcher",
+                        "application.query"
+                    ]
+}
+
+
+

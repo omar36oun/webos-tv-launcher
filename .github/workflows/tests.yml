@@ -1,0 +1,12 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  launcher:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Launcher tests (headless Edge, no TV)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File tools\Invoke-Tests.ps1
