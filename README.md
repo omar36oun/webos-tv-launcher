@@ -78,6 +78,10 @@ These are in the code. I do not claim to have tested them on my TV.
 
 The automated tests cannot show TV performance, video playback or webOS services. The TV helper scripts in `tools/` have not been re-run from this public copy.
 
+## Architecture
+
+A single page with no framework and no build step: `launcher/app.js` holds the state, rendering and input handling, `launcher/i18n.js` the English, Arabic and Hebrew strings, and `launcher/icons/apps.js` the app list. The only system calls are three webOS service requests (launch an app, list launch points, read connection status). Settings are kept in the app's own local storage. See [the architecture notes](docs/ARCHITECTURE.md) for the reasoning behind the input model, resource release and video handling.
+
 ## Remote shortcut reassignment (separate project)
 
 Supported shortcut buttons on the remote can be configured by the user to open an app of their choice instead of the one they shipped with.

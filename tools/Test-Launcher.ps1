@@ -228,7 +228,14 @@ setTimeout(function(){
   ok('LANG: screensaver strings exist', !!I18N.LANG.ss_title && !!I18N.LANG.ss_preview);
   var before=document.querySelector('.tile.f'); key('keydown', 'DIR'==='rtl' ? 37 : 39);
   ok('LANG: the arrow pointing along the reading direction moves to the next app', document.querySelectorAll('.tile')[1].classList.contains('f') && !before.classList.contains('f'));
-  done();
+  key('keydown',38); key('keydown',13); setTimeout(function(){ key('keyup',13);   // header -> Tools menu
+    setTimeout(function(){ key('keydown',13); key('keyup',13);                    // first entry: Smart Clean
+      var b=document.querySelectorAll('[data-clean]'), along='DIR'==='rtl' ? 37 : 39, against='DIR'==='rtl' ? 39 : 37;
+      ok('LANG: Smart Clean opens on its first button', !$('clean').hidden && b[0].classList.contains('f'));
+      key('keydown',against); ok('LANG: the arrow against the reading direction stays on the first panel button', b[0].classList.contains('f'));
+      key('keydown',along); ok('LANG: the arrow along the reading direction moves to the next panel button', b[1].classList.contains('f') && !b[0].classList.contains('f'));
+      done(); },450);
+  },400);
 }, 300);
 '@
   $c11 = $c11.Replace('LANG', $case.l).Replace('DIR', $case.d)

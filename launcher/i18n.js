@@ -1,4 +1,4 @@
-/* English / Arabic strings. Add keys here only; no external translation files. */
+/* Interface strings for English (default), Arabic and Hebrew. Add keys here only; no external translation files. */
 var I18N = {
   en: {
     ss_title: 'Clock screensaver', ss_off: 'Off', ss_min: '{n} min', ss_preview: 'Preview screensaver',

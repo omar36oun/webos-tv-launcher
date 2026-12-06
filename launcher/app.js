@@ -157,7 +157,7 @@
     var cloud = '<path d="M7 18a4 4 0 010-8 5 5 0 019.6-1A4.5 4.5 0 0117 18z"/>';
     return s + cloud + (c <= 3 ? '' : '<path d="M9 21l1-2M13 21l1-2"/>') + '</svg>';
   }
-  function showWx(w) { var el = $('weather'); el.hidden = false; el.innerHTML = wxSym(w.c) + '<span>' + Math.round(w.t) + '°  ' + CITY[cfg.lang] + '</span>'; }
+  function showWx(w) { var el = $('weather'); el.hidden = false; el.innerHTML = wxSym(w.c) + '<span>' + Math.round(+w.t || 0) + '°  ' + esc(CITY[cfg.lang] || '') + '</span>'; }   // city comes from local.js: escape it
   function weather() {
     if (!WX) { $('weather').hidden = true; return; }
     var cached = null; try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) {}
@@ -485,8 +485,8 @@
     else if (zone === 'top') {
       if (dy > 0 && n) zone = 'row';
       else if (dx) topIdx = Math.min(2, Math.max(0, topIdx + step));
-    } else if (zone === 'clean') { if (dx) cleanIdx = Math.min(3, Math.max(0, cleanIdx + dx)); }
-    else if (zone === 'net') { if (dx) netIdx = Math.min(2, Math.max(0, netIdx + dx)); }
+    } else if (zone === 'clean') { if (dx) cleanIdx = Math.min(3, Math.max(0, cleanIdx + step)); }   // panel buttons are laid out in reading order, so RTL mirrors them
+    else if (zone === 'net') { if (dx) netIdx = Math.min(2, Math.max(0, netIdx + step)); }
     paintFocus();
   }
   function back() {   // Back never exits the launcher; at the grid it does nothing
