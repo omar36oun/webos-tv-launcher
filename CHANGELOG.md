@@ -7,6 +7,7 @@ These were found in a code review and are covered by automated PC tests only. Th
 - Right-to-left: in the Smart Clean and Network diagnostics panels the left and right arrow keys moved through the buttons in the wrong direction in Arabic and Hebrew. They now follow the reading direction, as the grid and header already did.
 - The optional weather widget now escapes the city name from `launcher/local.js` before inserting it into the page.
 - Corrected a stale comment in `i18n.js` that listed two languages instead of three.
+- README: build status badge, and the number of automated checks (78) is now stated.
 
 ## 0.9.13 (first public copy)
 

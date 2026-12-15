@@ -2,6 +2,8 @@
 
 A customised home screen for LG webOS TVs, written in plain HTML, CSS and JavaScript and installed through LG's official Developer Mode. No root, no jailbreak, no firmware or system-file changes.
 
+[![tests](https://github.com/omar36oun/webos-tv-launcher/actions/workflows/tests.yml/badge.svg)](https://github.com/omar36oun/webos-tv-launcher/actions/workflows/tests.yml)
+
 My working name for it is CleanLG, which is why the app ID and storage keys use it. This is an independent personal project. It is not made, endorsed or supported by LG. "LG" and "webOS" belong to their owners.
 
 ![App grid over a fireplace background](docs/img/grid.png)
@@ -98,6 +100,8 @@ Requirements: Windows PowerShell 5.1+, Microsoft Edge (tests), Node.js 22, and f
 # open launcher\index.html in a browser to preview (app launching needs a TV)
 powershell -ExecutionPolicy Bypass -File tools\Invoke-Tests.ps1
 ```
+
+The suite has 78 checks and runs the real launcher files in headless Edge. The same checks run on GitHub Actions. They cannot show TV performance, video playback or webOS services.
 
 **Install on a TV**
 
